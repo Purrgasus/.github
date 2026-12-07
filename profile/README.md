@@ -1,4 +1,4 @@
-# 🪽 Purrgasus
+# Purrgasus
 
 A fixed-wing UAV built from scratch: flight-controller firmware, radio protocol,
 ground station, PCB and airframe.
@@ -7,32 +7,32 @@ It's a personal project for learning embedded C++, real-time systems, control an
 aircraft design by building the whole thing myself, from the peripheral drivers
 up to the foam wings.
 
-**Status:** flight software and the ground station are working on the bench; the
-airframe is being built. It hasn't flown yet.
+The flight software and the ground station work on the bench, and the airframe
+is being built. It hasn't flown yet.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/Purrgasus/.github/main/profile/images/3view.png" alt="Purrgasus three-view: side, front, top and 3D view" width="640">
-</p>
-
----
+<p align="center"><img src="https://raw.githubusercontent.com/Purrgasus/.github/main/profile/images/hero.png" alt="Purrgasus render, lit from below by a hot-wire" width="100%"></p>
 
 ## The plane
 
 | | |
 |---|---|
-| Layout | Pusher, high wing, V-tail, ventral fin that doubles as a prop-protecting skid |
+| Layout | Pusher, high wing, V-tail |
 | Span / wing area | 1500 mm / 33 dm² (aspect ratio 6.8) |
 | Fuselage | 1310 mm, foam body with 3D-printed electronics bay, canopy and wing mounts |
-| Wing | Hot-wire-cut foam, Clark Y (a tapered SD7062 wing is planned) |
-| All-up weight | ~1.3–1.45 kg (wing loading ~43 g/dm², stall ~7.7 m/s) |
-| Power | 4S 5000 mAh LiPo, brushless motor, 15" prop |
+| Wing | Hot-wire-cut foam, tapered, SD7062 airfoil, 266 mm root chord |
+| All-up weight | ~1.3 to 1.45 kg (wing loading ~43 g/dm², stall ~7.7 m/s) |
+| Power | 4S 5000 mAh LiPo, T-Motor MN4010, 15" prop |
 | Control surfaces | 2 ailerons + 2 ruddervators (MG90S servos) |
 
-The sizing, CG and tail volume were worked out by hand, then checked with a
-small aero model of the whole aircraft:
+I worked out the sizing, CG and tail volume by hand and checked them against a
+small aero model of the whole aircraft.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Purrgasus/.github/main/profile/images/aero.png" alt="Lift curve, drag polar, pitch moment and trimmed level-flight power vs airspeed" width="720">
+  <img src="https://raw.githubusercontent.com/Purrgasus/.github/main/profile/images/rear.jpg" alt="Rear three-quarter view: pusher prop, V-tail and printed tail section" width="49%">
+  <img src="https://raw.githubusercontent.com/Purrgasus/.github/main/profile/images/side.jpg" alt="Side profile: foam fuselage with printed canopy, e-bay, wing saddle and tail" width="49%">
+</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Purrgasus/.github/main/profile/images/top.jpg" alt="Plan view: tapered wing, ailerons and V-tail" width="60%">
 </p>
 
 ## System overview
@@ -77,7 +77,7 @@ telemetry, commands and pilot sticks.
 
 - FreeRTOS tasks for the sensor, control, outputs, radio, blackbox logger,
   battery, heartbeat and debug.
-- **Manual** and **Stabilize** modes: PID loops plus a surface mixer.
+- Manual and Stabilize modes: PID loops plus a surface mixer.
 - Outputs are safety-gated. Arming requires the aircraft to be level, the
   throttle down and the battery OK.
 - Config stored in flash: PID gains, servo reversing, IMU mounting rotation and
@@ -105,6 +105,13 @@ telemetry, commands and pilot sticks.
 - Pre-flight checklist, IMU setup, log download and a link-quality chart.
 - A simulated aircraft for working without hardware.
 
+## Where it's going
+
+Next I'm planning a camera module that tracks up to three objects at once,
+estimates a moving target's speed and zooms in on whichever one I pick. None of
+it is built yet. It's the groundwork for autonomous flight, where the plane
+decides on its own which target to follow.
+
 ## Progress
 
 - [x] Telemetry over radio and ground bridge
@@ -118,7 +125,8 @@ telemetry, commands and pilot sticks.
 - [ ] ESC calibration and battery voltage divider
 - [ ] Airframe build and CG check
 - [ ] First flight
-- [ ] Later: autopilot modes, JSBSim simulation
+- [ ] Camera module: track up to three objects, estimate target speed, zoom on a chosen object
+- [ ] Later: autopilot modes, autonomous target selection, JSBSim simulation
 
 ## Safety
 
